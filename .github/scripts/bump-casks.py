@@ -1,6 +1,7 @@
 """Refresh release-tracking casks in the checked-out tap before opening a PR."""
 
 import json
+import os
 import subprocess
 
 TAP = "haeward/tap"
@@ -8,9 +9,11 @@ TRACKED = ("mygo-music", "animeko")
 
 
 def main():
+    cask_env = {**os.environ, "HOMEBREW_SIMULATE_MACOS_ON_LINUX": "1"}
     result = subprocess.run(
         ["brew", "livecheck", f"--tap={TAP}", "--json"],
         check=True,
+        env=cask_env,
         stdout=subprocess.PIPE,
         text=True,
     )
@@ -34,12 +37,14 @@ def main():
                 f"--version={version['latest']}", cask,
             ],
             check=True,
+            env=cask_env,
         )
-        subprocess.run(["brew", "audit", "--cask", "--arch=all", cask], check=True)
-        subprocess.run(["brew", "fetch", "--cask", "--arch=all", cask], check=True)
+        subprocess.run(["brew", "audit", "--cask", "--arch=all", cask], check=True, env=cask_env)
+        subprocess.run(["brew", "fetch", "--cask", "--arch=all", cask], check=True, env=cask_env)
         updated = True
 
     if updated:
+        # Keep brew style on native Linux env so Homebrew can install Linux linter bottles.
         subprocess.run(["brew", "style", TAP], check=True)
 
 

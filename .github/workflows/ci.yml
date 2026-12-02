@@ -15,8 +15,6 @@ concurrency:
 jobs:
   validate:
     runs-on: ubuntu-latest
-    env:
-      HOMEBREW_SIMULATE_MACOS_ON_LINUX: "1"
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -29,9 +27,13 @@ jobs:
         run: brew style haeward/tap
 
       - name: Audit all casks
+        env:
+          HOMEBREW_SIMULATE_MACOS_ON_LINUX: "1"
         run: brew audit --cask --tap=haeward/tap
 
       - name: Fetch and verify Apple Silicon and Intel downloads
+        env:
+          HOMEBREW_SIMULATE_MACOS_ON_LINUX: "1"
         run: |
           casks=()
           for file in Casks/*.rb; do
