@@ -1,0 +1,35 @@
+name: Validate casks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Register the checkout as haeward/tap
+        run: bash .github/scripts/setup-tap.sh
+
+      - name: Check Homebrew style
+        run: brew style haeward/tap
+
+      - name: Audit all casks
+        run: brew audit --cask --tap=haeward/tap
+
+      - name: Fetch and verify Apple Silicon and Intel downloads
+        run: |
+          casks=()
+          for file in Casks/*.rb; do
+            token=$(basename "$file" .rb)
+            casks+=("haeward/tap/$token")
+          done
+          brew fetch --cask --arch=all --retry "${casks[@]}"
