@@ -29,7 +29,7 @@ jobs:
       - name: Audit all casks
         env:
           HOMEBREW_SIMULATE_MACOS_ON_LINUX: "1"
-        run: brew audit --cask --tap=haeward/tap
+        run: brew audit --cask --arch=all --tap=haeward/tap
 
       - name: Fetch and verify Apple Silicon and Intel downloads
         env:
