@@ -7,7 +7,7 @@ Personal Homebrew Tap for macOS casks.
 | Cask | App | Policy |
 | --- | --- | --- |
 | `mygo-music` | [MyGo Music](https://github.com/egoist/mygo-music) | Latest release (ARM64 / Intel) |
-| `animeko` | [Animeko](https://github.com/open-ani/animeko) | Latest release (ARM64 / Intel) |
+| `animeko` | [Animeko](https://github.com/open-ani/animeko) | Latest release (ARM64) |
 | `cleanshot@4` | [CleanShot X](https://cleanshot.com/) | Pinned to v4 (`4.8.11`, Universal) |
 | `screen-studio@3` | [Screen Studio](https://screen.studio/) | Pinned to `3.4.7-3863` (ARM64 / Intel) |
 

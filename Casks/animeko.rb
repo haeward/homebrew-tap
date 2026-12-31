@@ -1,11 +1,8 @@
 cask "animeko" do
-  arch arm: "aarch64", intel: "x86_64"
+  version "6.5.1"
+  sha256 "290d3858dc2a7e6a13c4f52b94f33300c6537c6444c1feda85545a65515ab0e7"
 
-  version "6.4.1"
-  sha256 arm:   "6120e1adcdb4175eb4f3f0d3385ffaaf28c2bb775dd1ed3a427a114bec36100c",
-         intel: "67f56ab442aec2a71bad5dfa0f9a8616caeafceb2312ae439621e06abe32227d"
-
-  url "https://github.com/open-ani/animeko/releases/download/v#{version}/ani-#{version}-macos-#{arch}.zip"
+  url "https://github.com/open-ani/animeko/releases/download/v#{version}/ani-#{version}-macos-aarch64.zip"
   name "Animeko"
   desc "Anime player with Bangumi watch tracking"
   homepage "https://github.com/open-ani/animeko"
@@ -16,8 +13,8 @@ cask "animeko" do
   end
 
   auto_updates true
-  # The bundle plist says 10.13, but its mpv playback engine targets macOS 12.
-  depends_on macos: :monterey
+  depends_on arch: :arm64
+  depends_on macos: :ventura
 
   app "Ani.app"
 
