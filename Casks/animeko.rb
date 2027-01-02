@@ -1,6 +1,6 @@
 cask "animeko" do
-  version "6.5.1"
-  sha256 "290d3858dc2a7e6a13c4f52b94f33300c6537c6444c1feda85545a65515ab0e7"
+  version "6.5.2"
+  sha256 "f00f976358bf54d0d4991abc5bc8ab863a8d26c56e8c5dd9036a85fbc610793e"
 
   url "https://github.com/open-ani/animeko/releases/download/v#{version}/ani-#{version}-macos-aarch64.zip"
   name "Animeko"
